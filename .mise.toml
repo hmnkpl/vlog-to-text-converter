@@ -1,0 +1,19 @@
+[tools]
+python = "latest"
+uv = "latest"
+
+[settings]
+python.uv_venv_auto = true
+
+[tasks.start]
+description = "Run vlog-to-text conversion"
+run = "uv run python main.py"
+
+[tasks.diagnose]
+description = "Diagnose the hardware and generate a prompt"
+run = "uv run python diagnose_env.py"
+
+[env]
+WHISPER_MODEL_SIZE = "small"
+WHISPER_COMPUTE_TYPE = "int8"
+WHISPER_DEVICE = "cpu"
